@@ -1,0 +1,2 @@
+ALTER TABLE IF EXISTS tb_relato
+    ALTER COLUMN ponto_referencia TYPE VARCHAR(300);

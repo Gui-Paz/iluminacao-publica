@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histórico de Operações - Ilumina Maceió</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+    <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: admin}"></div>
+
+<main class="container-fluid pb-4">
+    <div th:replace="~{fragments/back_button :: admin}"></div>
+
+    <section class="panel-card mb-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+            <div>
+                <h1 class="h3 mb-1">Histórico de Operações</h1>
+                <p class="text-muted mb-0">Trilha de auditoria das ações administrativas realizadas no sistema.</p>
+            </div>
+            <form th:action="@{/admin/auditoria}" method="get" class="row g-2 align-self-lg-start">
+                <div class="col-md-3">
+                    <input type="text" name="acao" class="form-control" placeholder="Ação" th:value="${acaoFiltro}">
+                </div>
+                <div class="col-md-3">
+                    <select name="entidade" class="form-select">
+                        <option value="" th:selected="${entidadeAtual == null or entidadeAtual == ''}">Todas</option>
+                        <option value="RELATO" th:selected="${entidadeAtual == 'RELATO'}">Relato</option>
+                        <option value="ORDEM_SERVICO" th:selected="${entidadeAtual == 'ORDEM_SERVICO'}">O.S.</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="entidadeId" class="form-control" placeholder="ID" th:value="${entidadeId}">
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="dataInicio" class="form-control" th:value="${dataInicio}">
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="dataFim" class="form-control" th:value="${dataFim}">
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-dark">Filtrar histórico</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel-card">
+        <div th:if="${#lists.isEmpty(logs)}" class="alert alert-info mb-0">
+            Nenhum registro encontrado para o filtro selecionado.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(logs)}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Data</th>
+                    <th>Ação</th>
+                    <th>Entidade</th>
+                    <th>Responsável</th>
+                    <th>Status</th>
+                    <th>Descrição</th>
+                    <th>Registro</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="log : ${logs}">
+                    <td th:text="${#temporals.format(log.dataHora, 'dd/MM/yyyy HH:mm')}">20/05/2026 10:00</td>
+                    <td class="fw-semibold" th:text="${log.acao}">ALTERAR_STATUS</td>
+                    <td>
+                        <span th:text="${log.entidade}">RELATO</span>
+                        <span th:text="${'#' + log.entidadeId}">#1</span>
+                    </td>
+                    <td>
+                        <div th:text="${log.usuarioResponsavel}">Admin</div>
+                        <small class="text-muted" th:text="${log.matriculaResponsavel}">Matrícula</small>
+                    </td>
+                    <td>
+                        <span th:text="${log.statusAnterior != null ? log.statusAnterior : '-'}">-</span>
+                        <span class="text-muted">→</span>
+                        <span th:text="${log.statusNovo != null ? log.statusNovo : '-'}">-</span>
+                    </td>
+                    <td th:text="${log.descricao}">Descrição</td>
+                    <td>
+                        <a th:if="${log.entidade == 'RELATO'}" th:href="@{/admin/relato/{id}/comprovante(id=${log.entidadeId})}" class="btn btn-outline-primary btn-sm">Abrir</a>
+                        <a th:if="${log.entidade == 'ORDEM_SERVICO'}" th:href="@{/admin/os/{id}/comprovante(id=${log.entidadeId})}" class="btn btn-outline-primary btn-sm">Abrir</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>

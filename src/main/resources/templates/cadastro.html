@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro - Plataforma de Iluminação Pública</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+  <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+  <style>
+    body { background: #1a1d20; min-height: 100vh; padding: 32px 12px; }
+    .page-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+<main class="page-card">
+  <div class="text-center mb-4">
+    <h1 class="h3 fw-bold mb-1">Plataforma de Iluminação Pública</h1>
+    <p class="text-muted mb-0">Cadastro de acesso</p>
+  </div>
+
+  <div th:if="${erro}" class="alert alert-danger text-center fw-semibold" th:text="${erro}"></div>
+
+  <form th:action="@{/cidadao/salvar}" th:object="${dto}" method="post">
+    <div class="row">
+      <div class="col-md-8 mb-3">
+        <label class="form-label fw-semibold" for="nome">Nome completo</label>
+        <input type="text" id="nome" th:field="*{nome}" class="form-control" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold" for="cpf">CPF</label>
+        <input type="text" id="cpf" th:field="*{cpf}" class="form-control" placeholder="Apenas números" maxlength="14" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-7 mb-3">
+        <label class="form-label fw-semibold" for="email">E-mail</label>
+        <input type="email" id="email" th:field="*{email}" class="form-control" required>
+      </div>
+      <div class="col-md-5 mb-3">
+        <label class="form-label fw-semibold" for="telefone">Telefone celular</label>
+        <input type="text" id="telefone" th:field="*{telefone}" class="form-control" placeholder="(00) 00000-0000" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold" for="senha">Senha</label>
+        <input type="password" id="senha" th:field="*{senha}" class="form-control" minlength="8" required>
+        <div class="form-text">Mínimo de 8 caracteres, com letras e números.</div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold" for="tipoUsuario">Tipo de perfil</label>
+        <select th:field="*{tipo}" id="tipoUsuario" class="form-select" required onchange="toggleMatricula()">
+          <option value="CIDADAO" selected>Cidadão</option>
+          <option value="ADMIN">Administrador da prefeitura</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3" id="divMatricula" style="display: none;">
+      <label class="form-label fw-semibold" for="matricula">Matrícula da prefeitura</label>
+      <input type="text" th:field="*{matricula}" id="matricula" class="form-control">
+    </div>
+
+    <hr class="my-4">
+
+    <h2 class="h5 mb-3">Endereço principal</h2>
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label class="form-label fw-semibold" for="cep">CEP</label>
+        <input type="text" id="cep" th:field="*{cep}" class="form-control" maxlength="9" onblur="buscarCep()">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold" for="logradouro">Logradouro</label>
+        <input type="text" id="logradouro" th:field="*{logradouro}" class="form-control">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label fw-semibold" for="numero">Número</label>
+        <input type="text" id="numero" th:field="*{numero}" class="form-control">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold" for="bairro">Bairro</label>
+        <input type="text" id="bairro" th:field="*{bairro}" class="form-control">
+      </div>
+      <div class="col-md-5 mb-3">
+        <label class="form-label fw-semibold" for="municipio">Município</label>
+        <input type="text" id="municipio" th:field="*{municipio}" class="form-control">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label fw-semibold" for="estado">Estado</label>
+        <input type="text" id="estado" th:field="*{estado}" class="form-control" maxlength="2">
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold" for="complemento">Complemento</label>
+      <input type="text" id="complemento" th:field="*{complemento}" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Cadastrar</button>
+  </form>
+
+  <p class="mt-4 text-center mb-0">
+    Já possui conta? <a th:href="@{/cidadao/login}" class="text-decoration-none fw-bold text-success">Faça login</a>
+  </p>
+</main>
+
+<script>
+  function toggleMatricula() {
+    const tipo = document.getElementById('tipoUsuario').value;
+    const divMatricula = document.getElementById('divMatricula');
+    const inputMatricula = document.getElementById('matricula');
+
+    if (tipo === 'ADMIN') {
+      divMatricula.style.display = 'block';
+      inputMatricula.setAttribute('required', 'required');
+    } else {
+      divMatricula.style.display = 'none';
+      inputMatricula.removeAttribute('required');
+      inputMatricula.value = '';
+    }
+  }
+
+  function buscarCep() {
+    const cep = document.getElementById('cep').value.replace(/\D/g, '');
+    if (cep.length !== 8) return;
+
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then(resposta => resposta.json())
+      .then(dados => {
+        if (dados.erro) return;
+        document.getElementById('logradouro').value = dados.logradouro || '';
+        document.getElementById('bairro').value = dados.bairro || '';
+        document.getElementById('municipio').value = dados.localidade || '';
+        document.getElementById('estado').value = dados.uf || '';
+      })
+      .catch(() => {});
+  }
+</script>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>

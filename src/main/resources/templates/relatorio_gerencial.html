@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Relatório Gerencial - Ilumina Maceió</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+    <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: admin}"></div>
+
+<main class="container-fluid pb-4">
+    <div th:replace="~{fragments/back_button :: admin}"></div>
+
+    <section class="panel-card mb-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+            <div>
+                <h1 class="h3 mb-1">Relatório Gerencial</h1>
+                <p class="text-muted mb-0">Resumo operacional dos chamados, bairros, tipos de problema e ordens de serviço.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm mt-3" onclick="window.print()">Imprimir relatório</button>
+            </div>
+            <form th:action="@{/admin/relatorios}" method="get" class="row g-2 align-self-lg-start">
+                <div class="col-md-4">
+                    <input type="date" name="dataInicio" class="form-control" th:value="${dataInicio}">
+                </div>
+                <div class="col-md-4">
+                    <input type="date" name="dataFim" class="form-control" th:value="${dataFim}">
+                </div>
+                <div class="col-md-4">
+                    <input type="text" name="bairro" class="form-control" placeholder="Bairro" th:value="${bairroFiltro}">
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-dark">Gerar relatório</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <section class="stat-card h-100 p-3">
+                <div class="text-muted small">Chamados no período</div>
+                <div class="display-6 fw-bold text-primary" th:text="${totalRelatos}">0</div>
+            </section>
+        </div>
+        <div class="col-md-3">
+            <section class="stat-card h-100 p-3">
+                <div class="text-muted small">Chamados ativos</div>
+                <div class="display-6 fw-bold text-warning" th:text="${totalAtivos}">0</div>
+            </section>
+        </div>
+        <div class="col-md-3">
+            <section class="stat-card h-100 p-3">
+                <div class="text-muted small">Chamados concluídos</div>
+                <div class="display-6 fw-bold text-success" th:text="${totalConcluidos}">0</div>
+            </section>
+        </div>
+        <div class="col-md-3">
+            <section class="stat-card h-100 p-3">
+                <div class="text-muted small">Ordens de serviço</div>
+                <div class="display-6 fw-bold text-secondary" th:text="${totalOrdens}">0</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-4">
+            <section class="panel-card h-100">
+                <h2 class="h5 mb-3">Chamados por status</h2>
+                <div th:if="${#maps.isEmpty(relatosPorStatus)}" class="text-muted">Sem dados para o filtro.</div>
+                <div th:unless="${#maps.isEmpty(relatosPorStatus)}" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark"><tr><th>Status</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${relatosPorStatus}">
+                            <td th:text="${item.key}">PENDENTE</td>
+                            <td class="fw-bold" th:text="${item.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-4">
+            <section class="panel-card h-100">
+                <h2 class="h5 mb-3">Chamados por tipo</h2>
+                <div th:if="${#maps.isEmpty(relatosPorTipo)}" class="text-muted">Sem dados para o filtro.</div>
+                <div th:unless="${#maps.isEmpty(relatosPorTipo)}" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark"><tr><th>Tipo</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${relatosPorTipo}">
+                            <td th:text="${item.key}">LAMPA_APAGADA</td>
+                            <td class="fw-bold" th:text="${item.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-4">
+            <section class="panel-card h-100">
+                <h2 class="h5 mb-3">Bairros mais acionados</h2>
+                <div th:if="${#lists.isEmpty(bairrosMaisAcionados)}" class="text-muted">Sem dados para o filtro.</div>
+                <div th:unless="${#lists.isEmpty(bairrosMaisAcionados)}" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark"><tr><th>Bairro</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${bairrosMaisAcionados}">
+                            <td th:text="${item.key}">Centro</td>
+                            <td class="fw-bold" th:text="${item.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <section class="panel-card h-100">
+                <h2 class="h5 mb-3">O.S. por status</h2>
+                <div th:if="${#maps.isEmpty(ordensPorStatus)}" class="text-muted">Sem ordens para o filtro.</div>
+                <div th:unless="${#maps.isEmpty(ordensPorStatus)}" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark"><tr><th>Status</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${ordensPorStatus}">
+                            <td th:text="${item.key}">ABERTA</td>
+                            <td class="fw-bold" th:text="${item.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="panel-card h-100">
+                <h2 class="h5 mb-3">O.S. por prioridade</h2>
+                <div th:if="${#maps.isEmpty(ordensPorPrioridade)}" class="text-muted">Sem ordens para o filtro.</div>
+                <div th:unless="${#maps.isEmpty(ordensPorPrioridade)}" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark"><tr><th>Prioridade</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${ordensPorPrioridade}">
+                            <td th:text="${item.key}">MEDIA</td>
+                            <td class="fw-bold" th:text="${item.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>

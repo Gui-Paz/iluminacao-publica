@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meus Chamados - Ilumina Maceió</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+    <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+    <style>
+        body { background-color: #f6f7f9; }
+        .content { max-width: 1180px; margin: 40px auto; }
+        .panel-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: cidadao}"></div>
+
+<main class="container content">
+    <div th:replace="~{fragments/back_button :: cidadao}"></div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">Meus Chamados</h1>
+            <p class="text-muted mb-0">Acompanhe seus protocolos por data ou status.</p>
+        </div>
+        <a th:href="@{/relato/novo}" class="btn btn-primary fw-semibold">Criar Chamado</a>
+    </div>
+
+    <section class="panel-card mb-3">
+        <form th:action="@{/cidadao/meus-chamados}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="protocolo">Protocolo</label>
+                <input type="number" id="protocolo" name="protocolo" class="form-control" th:value="${protocolo}">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold" for="statusFiltro">Status</label>
+                <select id="statusFiltro" name="statusFiltro" class="form-select">
+                    <option value="TODOS" th:selected="${statusAtual == 'TODOS'}">Todos</option>
+                    <option value="PENDENTE" th:selected="${statusAtual == 'PENDENTE'}">Pendente</option>
+                    <option value="EM_ANALISE" th:selected="${statusAtual == 'EM_ANALISE'}">Em análise</option>
+                    <option value="OS_GERADA" th:selected="${statusAtual == 'OS_GERADA'}">O.S. gerada</option>
+                    <option value="CONCLUIDA" th:selected="${statusAtual == 'CONCLUIDA'}">Concluída</option>
+                    <option value="CANCELADO" th:selected="${statusAtual == 'CANCELADO'}">Cancelado</option>
+                    <option value="REJEITADO" th:selected="${statusAtual == 'REJEITADO'}">Rejeitado</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-dark">Filtrar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel-card">
+        <div th:if="${erro}" class="alert alert-danger fw-semibold" th:text="${erro}"></div>
+
+        <div th:if="${#lists.isEmpty(relatos)}" class="alert alert-info mb-0">
+            Nenhum chamado encontrado.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(relatos)}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Protocolo</th>
+                    <th>Problema</th>
+                    <th>Local</th>
+                    <th>Status</th>
+                    <th>Data</th>
+                    <th>Retorno</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="relato : ${relatos}">
+                    <td class="fw-semibold" th:text="${relato.id}">1</td>
+                    <td>
+                        <div th:text="${relato.tipoProblema}">LAMPA_APAGADA</div>
+                        <a th:if="${relato.nomeFoto != null and not #strings.isEmpty(relato.nomeFoto)}"
+                           th:href="@{'/uploads/' + ${relato.nomeFoto}}"
+                           target="_blank"
+                           class="small text-decoration-none">Ver foto</a>
+                    </td>
+                    <td>
+                        <div th:text="${relato.bairro}">Centro</div>
+                        <small class="text-muted" th:text="${relato.rua}">Rua</small>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${relato.status == 'PENDENTE' ? ' text-bg-warning' : (relato.status == 'EM_ANALISE' ? ' text-bg-info' : (relato.status == 'OS_GERADA' ? ' text-bg-primary' : (relato.status == 'CONCLUIDA' ? ' text-bg-success' : (relato.status == 'CANCELADO' ? ' text-bg-secondary' : ' text-bg-danger'))))}"
+                              th:text="${relato.status}">PENDENTE</span>
+                    </td>
+                    <td th:text="${#temporals.format(relato.dataRegistro, 'dd/MM/yyyy HH:mm')}">20/05/2026 10:00</td>
+                    <td class="text-muted" th:text="${relato.motivoFechamento != null ? relato.motivoFechamento : '-'}">-</td>
+                    <td class="text-end">
+                        <a th:href="@{/cidadao/meus-chamados/{id}/comprovante(id=${relato.id})}" class="btn btn-outline-primary btn-sm">Comprovante</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilumina Maceio">
+  <defs>
+    <linearGradient id="sky" x1="13" y1="9" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B7285"/>
+      <stop offset="0.52" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#102A43"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(58 34) rotate(90) scale(26)">
+      <stop stop-color="#FFE8A3"/>
+      <stop offset="0.58" stop-color="#F9C74F" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#F9C74F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="14" y1="69" x2="82" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#sky)"/>
+  <path d="M16 69C23.5 64 30.5 64 38 69C45.5 74 52.5 74 60 69C67.5 64 74.5 64 82 69" stroke="url(#water)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16 79C23.5 74 30.5 74 38 79C45.5 84 52.5 84 60 79C67.5 74 74.5 74 82 79" stroke="#E0FBFC" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+
+  <circle cx="32" cy="28" r="10" fill="#FFD166"/>
+  <path d="M32 13V8M32 48V43M47 28H52M12 28H17M42.7 17.3L46.3 13.7M17.7 42.3L21.3 38.7M42.7 38.7L46.3 42.3M17.7 13.7L21.3 17.3" stroke="#FFE8A3" stroke-width="3" stroke-linecap="round"/>
+
+  <circle cx="59" cy="34" r="27" fill="url(#glow)"/>
+  <path d="M56 35C56 29.5 60.5 25 66 25H69" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M56 35H72" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 38H73C74.7 38 76 39.3 76 41V43C76 45.8 73.8 48 71 48H64C61.2 48 59 45.8 59 43V41C59 39.3 60.3 38 62 38Z" fill="#FFE8A3"/>
+  <path d="M66 48V69" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M57 69H75" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M22 58C27 52 32 52 37 58C42 64 47 64 52 58" stroke="#F4A261" stroke-width="4" stroke-linecap="round" opacity="0.95"/>
+  <rect x="6" y="6" width="84" height="84" rx="22" stroke="#E0FBFC" stroke-opacity="0.34" stroke-width="2"/>
+</svg>

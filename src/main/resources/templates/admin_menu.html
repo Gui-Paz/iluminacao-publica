@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu Administrativo - Ilumina Maceió</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+    <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+    <style>
+        body { background-color: #f6f7f9; }
+        .dashboard-container { max-width: 1040px; margin: 48px auto; }
+        .btn-action {
+            min-height: 128px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+        }
+        .action-subtitle { font-size: .88rem; opacity: .85; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: admin}"></div>
+
+<main class="container dashboard-container">
+    <div class="mb-4">
+        <h1 class="h3 mb-1">Área do Administrador</h1>
+        <p class="text-muted mb-0">Olá, <span class="fw-semibold" th:text="${usuarioNome}">administrador</span>.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-xl-4">
+            <a th:href="@{/admin/painel}" class="btn btn-primary w-100 btn-action fw-bold shadow-sm">
+                Chamados
+                <span class="action-subtitle">Analisar, filtrar e tratar relatos</span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <a th:href="@{/admin/cidadaos}" class="btn btn-info w-100 btn-action fw-bold shadow-sm text-white">
+                Cidadãos
+                <span class="action-subtitle">Consultar usuários cadastrados</span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <a th:href="@{/admin/os}" class="btn btn-warning w-100 btn-action fw-bold shadow-sm">
+                Ordens de Serviço
+                <span class="action-subtitle">Editar, cancelar e fechar O.S.</span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <a th:href="@{/admin/relatorios}" class="btn btn-success w-100 btn-action fw-bold shadow-sm">
+                Relatórios
+                <span class="action-subtitle">Acompanhar indicadores do sistema</span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <a th:href="@{/admin/auditoria}" class="btn btn-secondary w-100 btn-action fw-bold shadow-sm">
+                Histórico
+                <span class="action-subtitle">Ver operações registradas</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>

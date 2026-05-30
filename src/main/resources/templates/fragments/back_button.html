@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="cidadao" class="page-back-row no-print">
+    <a th:href="@{/cidadao/painel}" class="btn page-back-button" aria-label="Voltar ao menu do cidadão">
+        <span class="page-back-icon" aria-hidden="true">&larr;</span>
+        <span>Voltar ao menu</span>
+    </a>
+</div>
+
+<div th:fragment="admin" class="page-back-row no-print">
+    <a th:href="@{/admin/menu}" class="btn page-back-button" aria-label="Voltar ao menu administrativo">
+        <span class="page-back-icon" aria-hidden="true">&larr;</span>
+        <span>Voltar ao menu</span>
+    </a>
+</div>
+</body>
+</html>

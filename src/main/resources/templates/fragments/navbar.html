@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="cidadao" class="navbar navbar-dark app-navbar mb-4">
+    <div class="container-fluid">
+        <div class="navbar-start">
+            <a class="navbar-brand fw-bold" th:href="@{/cidadao/painel}">Ilumina Maceió</a>
+        </div>
+        <div class="d-flex gap-2 nav-menu">
+            <a th:href="@{/cidadao/painel}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri == '/cidadao/painel'} ? ' active' : ''">Início</a>
+            <a th:href="@{/relato/novo}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/relato/novo')} ? ' active' : ''">Criar Chamado</a>
+            <a th:href="@{/cidadao/meus-chamados}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/cidadao/meus-chamados')} ? ' active' : ''">Meus Chamados</a>
+            <a th:href="@{/cidadao/perfil}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri == '/cidadao/perfil'} ? ' active' : ''">Meu Perfil</a>
+            <a th:href="@{/cidadao/perfil/editar}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/cidadao/perfil/editar')} ? ' active' : ''">Editar Perfil</a>
+            <a th:href="@{/cidadao/logout}" class="btn btn-light btn-sm navbar-action">Sair</a>
+        </div>
+    </div>
+</nav>
+
+<nav th:fragment="admin" class="navbar navbar-dark app-navbar mb-4">
+    <div class="container-fluid">
+        <div class="navbar-start">
+            <a class="navbar-brand fw-bold" th:href="@{/admin/menu}">Painel de Gestão Municipal</a>
+        </div>
+        <div class="d-flex gap-2 nav-menu">
+            <a th:href="@{/admin/menu}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri == '/admin/menu'} ? ' active' : ''">Início</a>
+            <a th:href="@{/admin/painel}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and (#strings.startsWith(requestUri, '/admin/painel') or #strings.startsWith(requestUri, '/admin/relato'))} ? ' active' : ''">Chamados</a>
+            <a th:href="@{/admin/cidadaos}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/admin/cidadaos')} ? ' active' : ''">Cidadãos</a>
+            <a th:href="@{/admin/os}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/admin/os')} ? ' active' : ''">Gerenciar O.S.</a>
+            <a th:href="@{/admin/relatorios}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/admin/relatorios')} ? ' active' : ''">Relatórios</a>
+            <a th:href="@{/admin/auditoria}"
+               class="btn btn-outline-light btn-sm navbar-action"
+               th:classappend="${requestUri != null and #strings.startsWith(requestUri, '/admin/auditoria')} ? ' active' : ''">Histórico</a>
+            <a th:href="@{/cidadao/logout}" class="btn btn-light btn-sm navbar-action">Sair</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

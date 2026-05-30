@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cidadãos - Ilumina Maceió</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="/img/ilumina-maceio-icon.svg" th:href="@{/img/ilumina-maceio-icon.svg}">
+    <link rel="stylesheet" href="/css/app.css" th:href="@{/css/app.css}">
+    <style>
+        body { background-color: #f6f7f9; }
+        .panel-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            padding: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: admin}"></div>
+
+<main class="container-fluid pb-4">
+    <div th:replace="~{fragments/back_button :: admin}"></div>
+
+    <section class="panel-card mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+            <div>
+                <h1 class="h3 mb-1">Cidadãos cadastrados</h1>
+                <p class="text-muted mb-0">Consulta por CPF, nome, e-mail ou status.</p>
+            </div>
+            <form th:action="@{/admin/cidadaos}" method="get" class="row g-2 align-self-md-start">
+                <div class="col-md-6">
+                    <input type="text" name="termo" class="form-control" placeholder="CPF, nome ou e-mail" th:value="${termo}">
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="TODOS" th:selected="${statusAtual == 'TODOS'}">Todos</option>
+                        <option value="ATIVO" th:selected="${statusAtual == 'ATIVO'}">Ativos</option>
+                        <option value="SUSPENSO" th:selected="${statusAtual == 'SUSPENSO'}">Suspensos</option>
+                        <option value="CANCELADO" th:selected="${statusAtual == 'CANCELADO'}">Cancelados</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-dark">Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel-card">
+        <div th:if="${#lists.isEmpty(cidadaos)}" class="alert alert-info mb-0">
+            Nenhum cidadão encontrado.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(cidadaos)}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Bairro</th>
+                    <th>Status</th>
+                    <th>Relatos ativos</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cidadao : ${cidadaos}">
+                    <td th:text="${cidadao.nome}">Nome</td>
+                    <td th:text="${cidadao.cpf}">CPF</td>
+                    <td th:text="${cidadao.email}">email@exemplo.com</td>
+                    <td th:text="${cidadao.telefone}">Telefone</td>
+                    <td th:text="${cidadao.bairro}">Bairro</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${cidadao.status == 'ATIVO' ? ' text-bg-success' : (cidadao.status == 'SUSPENSO' ? ' text-bg-warning' : ' text-bg-secondary')}"
+                              th:text="${cidadao.status}">ATIVO</span>
+                    </td>
+                    <td th:text="${relatosAtivos[cidadao.id]}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/app.js" th:src="@{/js/app.js}"></script>
+</body>
+</html>
